@@ -1,6 +1,6 @@
 package com.techlab.api_techlab.utils;
 
-import com.techlab.api_techlab.models.Product;
+import com.techlab.api_techlab.entities.Product;
 import com.techlab.api_techlab.exceptions.InvalidProductException;
 
 public class ProductValidator {

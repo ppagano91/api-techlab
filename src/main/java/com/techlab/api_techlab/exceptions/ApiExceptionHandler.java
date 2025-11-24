@@ -53,13 +53,12 @@ public class ApiExceptionHandler {
   @ExceptionHandler(MethodArgumentTypeMismatchException.class)
   public ResponseEntity<Map<String, Object>> handleTypeMismatch(
       MethodArgumentTypeMismatchException ex) {
+      Map<String, Object> error = new HashMap<>();
+      error.put("error", true);
+      error.put("status_code", 400);
+      error.put("message", "El parámetro '" + ex.getName() + "' debe ser un número entero.");
+      error.put("timestamp", LocalDateTime.now());
 
-    Map<String, Object> error = new HashMap<>();
-    error.put("error", true);
-    error.put("status_code", 400);
-    error.put("message", "El parámetro '" + ex.getName() + "' debe ser un número entero.");
-    error.put("timestamp", LocalDateTime.now());
-
-    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+      return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
   }
 }

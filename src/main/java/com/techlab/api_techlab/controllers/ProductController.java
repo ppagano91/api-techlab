@@ -1,10 +1,11 @@
 package com.techlab.api_techlab.controllers;
 
-import com.techlab.api_techlab.models.Product;
+import com.techlab.api_techlab.entities.Product;
 import com.techlab.api_techlab.services.ProductService;
 import java.sql.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -47,7 +48,7 @@ public class ProductController {
       @RequestParam(required = false) Double price
   ){
 
-    ArrayList<Product> products = this.service.getAll(name, description, price);
+    List<Product> products = this.service.getAll(name, description, price);
     Map<String, Object> response = new HashMap<>();
     response.put("productos", products);
     response.put("error", "false");
@@ -59,7 +60,7 @@ public class ProductController {
   }
 
   @GetMapping("/products/{id}")
-  public Map<String, Object> getProductById(@PathVariable int id){
+  public Map<String, Object> getProductById(@PathVariable Long id){
 
     Product product = this.service.getById(id);
 
@@ -77,7 +78,7 @@ public class ProductController {
       @RequestParam(required = false) Double price
   ){
 
-    ArrayList<Product> products = this.service.getAll(name, description, price);
+    List<Product> products = this.service.getAll(name, description, price);
     Map<String, Object> response = new HashMap<>();
     response.put("productos", products);
     response.put("error", "false");
@@ -89,7 +90,7 @@ public class ProductController {
   }
 
   @PutMapping("/products/{id}")
-  public Map<String, Object> editProduct(@PathVariable int id, @RequestBody Product productData){
+  public Map<String, Object> editProduct(@PathVariable Long id, @RequestBody Product productData){
     Map<String, Object> response = new HashMap<>();
     Product updatedProduct = this.service.updateProduct(id, productData);
     response.put("message", "Producto editado correctamente");
@@ -99,7 +100,7 @@ public class ProductController {
   }
 
   @DeleteMapping("/products/{id}")
-  public Map<String, Object> deleteProduct(@PathVariable(name = "id") int productId){
+  public Map<String, Object> deleteProduct(@PathVariable(name = "id") Long productId){
     Map<String, Object> response = new HashMap<>();
     Product productDeleted = this.service.deleteProduct(productId);
 
