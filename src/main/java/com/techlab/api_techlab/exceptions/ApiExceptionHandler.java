@@ -13,8 +13,8 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 @ControllerAdvice
 public class ApiExceptionHandler {
 
-  @ExceptionHandler(ProductNotFoundException.class)
-  public ResponseEntity<Map<String, Object>> handleNotFound(ProductNotFoundException ex) {
+  @ExceptionHandler({ProductNotFoundException.class, OrderNotFoundException.class})
+  public ResponseEntity<Map<String, Object>> handleNotFound(RuntimeException ex) {
 
     Map<String, Object> error = new HashMap<>();
     error.put("error", true);
@@ -25,8 +25,8 @@ public class ApiExceptionHandler {
     return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
   }
 
-  @ExceptionHandler(InvalidProductException.class)
-  public ResponseEntity<Map<String, Object>> handleInvalidProduct(InvalidProductException ex) {
+  @ExceptionHandler({InvalidProductException.class, InvalidOrderException.class, InsufficientStockException.class})
+  public ResponseEntity<Map<String, Object>> handleBadRequest(RuntimeException ex) {
 
     Map<String, Object> error = new HashMap<>();
     error.put("error", true);
